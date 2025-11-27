@@ -1,0 +1,213 @@
+/* Soft dark + light hybrid with subtle neon accents */
+
+/* Colors */
+:root{
+  --bg: #1D1F24;            /* deep soft charcoal */
+  --card: #262930;          /* slightly lighter panel */
+  --accent: #67E8A6;        /* neon mint green */
+  --muted: #9AA2AD;         /* soft desaturated gray */
+  --text: #E9EEF3;          /* near-white text */
+}
+
+/* page */
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  background: var(--bg);
+  color: var(--text);
+  padding: 28px;
+}
+
+/* app container */
+.app {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* header */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.logo {
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #1EF7C5, #FFE99A); /* neon mint -> neon amber */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.3);
+  overflow: hidden;
+}
+.logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.title {
+  font-size: 20px;
+  font-weight: 700;
+}
+.subtitle {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* layout: two columns */
+.layout {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 20px;
+}
+
+/* left column card (form or help) */
+.card {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 24px 16px; /* taller card */
+  box-shadow: 0 10px 24px rgba(0,0,0,0.25);
+  border: 1px solid rgba(255,255,255,0.05);
+  box-sizing: border-box; /* ensures padding is counted in width */
+}
+
+/* small headings inside cards */
+.card h3 {
+  margin: 6px 0 16px 0; /* more spacing below heading */
+}
+
+/* inputs */
+.input {
+  width: 100%;
+  max-width: 100%; /* prevents overflowing */
+  box-sizing: border-box; /* includes padding in width */
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.08);
+  margin-bottom: 10px;
+  font-size: 14px;
+  background: #2E323B;
+  color: var(--text);
+}
+
+/* buttons */
+.btn {
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  background: #2D3139;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+  color: var(--text);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.btn:hover { 
+  transform: translateY(-3px); 
+  transition: .14s;
+  background: #343943;
+}
+
+/* accent button */
+.btn-accent {
+  background: linear-gradient(90deg, var(--accent), #A0FFDA); /* neon mint blend */
+  color: #0C1411;
+  border: none;
+  box-shadow: 0 8px 20px rgba(103,232,166,0.3);
+}
+
+/* top controls above table */
+.top-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+/* table styles */
+.table-card {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 10px;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.25);
+  border: 1px solid rgba(255,255,255,0.05);
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.table th, .table td {
+  padding: 12px 14px;
+  text-align: left;
+  font-size: 14px;
+}
+.table th {
+  background: #273138;
+  color: var(--text);
+  font-weight: 700;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.table tr td {
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+/* small muted text */
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8; /* increased line spacing for readability */
+}
+
+/* centered message when no data */
+.empty {
+  padding: 20px;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* modal backdrop */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(6px);
+  z-index: 2000;
+}
+
+/* modal card */
+.modal-card {
+  background: var(--card);
+  padding: 24px; /* increased padding for bigger modal */
+  border-radius: 12px;
+  width: 500px; /* bigger modal */
+  box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+  border: 1px solid rgba(255,255,255,0.05);
+  box-sizing: border-box;
+}
+
+/* modal header row */
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+/* action group */
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* small responsive */
+@media (max-width: 820px) {
+  .layout { grid-template-columns: 1fr; }
+  .modal-card { width: 92%; }
+}
